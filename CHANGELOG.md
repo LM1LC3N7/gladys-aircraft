@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- Memory growth: the date formatters are now created once and reused. A new one at every call kept native memory that
+  was freed too late for a container limited to 256 MB.
+
 ## [0.1.3] - 2026-12-02
 
 ### Security

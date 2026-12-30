@@ -15,13 +15,14 @@ import {
   MIN_INTERVAL,
   PACE,
 } from './constants.js';
+import { dateFormatter } from './dateFormatter.js';
 
 const DAY = 24 * 60 * 60_000;
 
 /** The hour (0-23) of an instant in a time zone (the one of Gladys, TZ). */
 export function localHour(ms, timeZone) {
   try {
-    const hour = new Intl.DateTimeFormat('en-GB', {
+    const hour = dateFormatter('en-GB', {
       hour: 'numeric',
       hourCycle: 'h23',
       timeZone,
@@ -35,7 +36,7 @@ export function localHour(ms, timeZone) {
 /** "07:00": the clock time of an instant in a time zone. */
 export function clockTime(ms, timeZone) {
   try {
-    return new Intl.DateTimeFormat('en-GB', {
+    return dateFormatter('en-GB', {
       hour: '2-digit',
       minute: '2-digit',
       hourCycle: 'h23',
